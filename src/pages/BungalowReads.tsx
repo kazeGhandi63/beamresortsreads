@@ -305,7 +305,28 @@ const BungalowReads = () => {
     if (error) {
       toast({ title: "Error", description: error.message, variant: "destructive" });
     } else {
-      toast({ title: "Success", description: "All weekly reads saved!" });
+      // Auto-copy to weekly schedule
+      const now = new Date();
+      const epochDate = new Date(1970, 0, 4);
+      const diffTime = now.getTime() - epochDate.getTime();
+      const diffWeeks = Math.floor(diffTime / (1000 * 60 * 60 * 24 * 7));
+      const currentWeek = (diffWeeks % 4) + 1;
+
+      for (const read of weeklyToInsert) {
+        await supabase.from("rolling_weekly_reads").upsert({
+          pool_id: read.pool_id,
+          user_id: userId,
+          week_number: currentWeek,
+          tds: read.tds,
+          alkalinity: read.alkalinity,
+          calcium_hardness: read.calcium_hardness,
+          saturation_index: read.saturation_index,
+        }, {
+          onConflict: "pool_id,week_number"
+        });
+      }
+      
+      toast({ title: "Success", description: "All weekly reads saved and copied to Weekly Schedule!" });
       // Clear localStorage and reset form
       localStorage.removeItem(`bungalow-weekly-reads-autosave-${userId}`);
       const resetWeekly: Record<string, WeeklyReads> = {};

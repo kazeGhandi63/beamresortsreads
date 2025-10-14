@@ -212,14 +212,6 @@ const Reports = () => {
     setSelectedDailyReads(newSelected);
   };
 
-  const toggleAllDailyReads = () => {
-    if (selectedDailyReads.size === dailyReads.length) {
-      setSelectedDailyReads(new Set());
-    } else {
-      setSelectedDailyReads(new Set(dailyReads.map(r => r.id)));
-    }
-  };
-
   const handleDeleteDailyRead = async (id: string) => {
     const { error } = await supabase.from("daily_reads").delete().eq("id", id);
     if (error) {
@@ -283,59 +275,6 @@ const Reports = () => {
       toast({ title: "Success", description: "Weekly read updated successfully" });
       setEditingWeeklyRead(null);
       fetchReads();
-    }
-  };
-
-  const handleCopyToSchedule = async () => {
-    if (selectedDailyReads.size === 0) {
-      toast({ title: "No reads selected", description: "Please select at least one read to copy", variant: "destructive" });
-      return;
-    }
-
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return;
-
-    const selectedReadsData = dailyReads.filter(read => selectedDailyReads.has(read.id));
-    
-    // Calculate current week number (1 or 2)
-    const now = new Date();
-    const epochDate = new Date(1970, 0, 4);
-    const diffTime = now.getTime() - epochDate.getTime();
-    const diffWeeks = Math.floor(diffTime / (1000 * 60 * 60 * 24 * 7));
-    const currentWeek = (diffWeeks % 2) + 1;
-
-    try {
-      for (const read of selectedReadsData) {
-        // Parse date as local date to avoid timezone issues
-        const [year, month, day] = read.read_date.split('-').map(Number);
-        const localDate = new Date(year, month - 1, day);
-        const dayOfWeek = getDay(localDate);
-        
-        await supabase
-          .from("rolling_daily_reads")
-          .upsert({
-            pool_id: read.pool_id,
-            user_id: user.id,
-            week_number: currentWeek,
-            day_of_week: dayOfWeek,
-            chlorine: read.chlorine,
-            ph: read.ph,
-            temperature: read.temperature,
-            flow: read.flow,
-            effluent: read.effluent,
-            influent: read.influent,
-          }, {
-            onConflict: "pool_id,week_number,day_of_week"
-          });
-      }
-
-      toast({ 
-        title: "Success", 
-        description: `${selectedReadsData.length} reads copied to Weekly Schedule (Week ${currentWeek})` 
-      });
-      setSelectedDailyReads(new Set());
-    } catch (error: any) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
     }
   };
 
@@ -566,10 +505,6 @@ const Reports = () => {
                     <Button onClick={handlePrint} disabled={selectedDailyReads.size === 0}>
                       <Printer className="mr-2 h-4 w-4" />
                       Print Selected ({selectedDailyReads.size})
-                    </Button>
-                    <Button onClick={handleCopyToSchedule} disabled={selectedDailyReads.size === 0} variant="secondary">
-                      <CalendarIcon className="mr-2 h-4 w-4" />
-                      Copy to Weekly Schedule ({selectedDailyReads.size})
                     </Button>
                   </div>
                   <div className="flex gap-2 items-center">

@@ -10,7 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { CalendarIcon } from "lucide-react";
-import { format } from "date-fns";
+import { format, getDay } from "date-fns";
 import { cn } from "@/lib/utils";
 
 type Pool = {
@@ -173,8 +173,10 @@ const PoolReads = () => {
       const epochDate = new Date(1970, 0, 4);
       const diffTime = now.getTime() - epochDate.getTime();
       const diffWeeks = Math.floor(diffTime / (1000 * 60 * 60 * 24 * 7));
-      const currentWeek = (diffWeeks % 2) + 1;
-      const dayOfWeek = now.getDay();
+      const currentWeek = (diffWeeks % 4) + 1;
+      const [year, month, day] = readDate.split('-').map(Number);
+      const localDate = new Date(year, month - 1, day);
+      const dayOfWeek = getDay(localDate);
 
       await supabase.from("rolling_daily_reads").upsert({
         pool_id: poolId,
@@ -219,7 +221,26 @@ const PoolReads = () => {
     if (error) {
       toast({ title: "Error", description: error.message, variant: "destructive" });
     } else {
-      toast({ title: "Success", description: "Weekly reads saved!" });
+      // Auto-copy to weekly schedule
+      const now = new Date();
+      const epochDate = new Date(1970, 0, 4);
+      const diffTime = now.getTime() - epochDate.getTime();
+      const diffWeeks = Math.floor(diffTime / (1000 * 60 * 60 * 24 * 7));
+      const currentWeek = (diffWeeks % 4) + 1;
+
+      await supabase.from("rolling_weekly_reads").upsert({
+        pool_id: poolId,
+        user_id: userId,
+        week_number: currentWeek,
+        tds: parseFloat(tds),
+        alkalinity: parseFloat(alkalinity),
+        calcium_hardness: parseFloat(calciumHardness),
+        saturation_index: lsi,
+      }, {
+        onConflict: "pool_id,week_number"
+      });
+      
+      toast({ title: "Success", description: "Weekly reads saved and copied to Weekly Schedule!" });
       localStorage.removeItem(`pool-weekly-reads-autosave-${poolId}-${userId}`);
       resetWeeklyForm();
     }

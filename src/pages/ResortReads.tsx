@@ -11,7 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { CalendarIcon } from "lucide-react";
-import { format } from "date-fns";
+import { format, getDay } from "date-fns";
 import { cn } from "@/lib/utils";
 
 type Pool = {
@@ -311,8 +311,10 @@ const ResortReads = () => {
       const epochDate = new Date(1970, 0, 4);
       const diffTime = now.getTime() - epochDate.getTime();
       const diffWeeks = Math.floor(diffTime / (1000 * 60 * 60 * 24 * 7));
-      const currentWeek = (diffWeeks % 2) + 1;
-      const dayOfWeek = now.getDay();
+      const currentWeek = (diffWeeks % 4) + 1;
+      const [year, month, day] = readDate.split('-').map(Number);
+      const localDate = new Date(year, month - 1, day);
+      const dayOfWeek = getDay(localDate);
 
       for (const read of readsToInsert) {
         await supabase.from("rolling_daily_reads").upsert({
@@ -399,7 +401,28 @@ const ResortReads = () => {
     if (error) {
       toast({ title: "Error", description: error.message, variant: "destructive" });
     } else {
-      toast({ title: "Success", description: "All weekly reads saved!" });
+      // Auto-copy to weekly schedule
+      const now = new Date();
+      const epochDate = new Date(1970, 0, 4);
+      const diffTime = now.getTime() - epochDate.getTime();
+      const diffWeeks = Math.floor(diffTime / (1000 * 60 * 60 * 24 * 7));
+      const currentWeek = (diffWeeks % 4) + 1;
+
+      for (const read of weeklyToInsert) {
+        await supabase.from("rolling_weekly_reads").upsert({
+          pool_id: read.pool_id,
+          user_id: userId,
+          week_number: currentWeek,
+          tds: read.tds,
+          alkalinity: read.alkalinity,
+          calcium_hardness: read.calcium_hardness,
+          saturation_index: read.saturation_index,
+        }, {
+          onConflict: "pool_id,week_number"
+        });
+      }
+      
+      toast({ title: "Success", description: "All weekly reads saved and copied to Weekly Schedule!" });
       // Clear localStorage and reset form
       localStorage.removeItem(`resort-weekly-reads-autosave-${resortId}-${userId}`);
       const resetWeekly: Record<string, WeeklyReads> = {};
