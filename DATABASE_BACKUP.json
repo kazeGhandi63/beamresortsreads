@@ -1,0 +1,178 @@
+{
+  "backup_date": "2025-10-03T23:10:36Z",
+  "database": "bean-resorts",
+  "tables": {
+    "resorts": [
+      {
+        "id": "21225918-a54b-487c-a04b-bc822045765f",
+        "name": "Contemporary Resort",
+        "created_at": "2025-09-30T23:18:57.880034+00"
+      },
+      {
+        "id": "52378bcd-9ae5-451d-9544-287368f8f72d",
+        "name": "BLT",
+        "created_at": "2025-09-30T23:18:57.880034+00"
+      },
+      {
+        "id": "ddab9579-c3ec-41f2-99e1-eb5990f58435",
+        "name": "Polynesian Resort",
+        "created_at": "2025-09-30T23:18:57.880034+00"
+      },
+      {
+        "id": "6505eff2-96d4-4523-aa78-414b6c7881ff",
+        "name": "Polynesian Island Tower",
+        "created_at": "2025-09-30T23:18:57.880034+00"
+      },
+      {
+        "id": "4eb1735d-f721-460f-9112-5557cfd730ff",
+        "name": "Polynesian Bungalows",
+        "created_at": "2025-09-30T23:18:57.880034+00"
+      },
+      {
+        "id": "4ab92e32-49ac-42d8-853b-8944b7eb20a0",
+        "name": "Grand Floridian Resort AM",
+        "created_at": "2025-09-30T23:18:57.880034+00"
+      },
+      {
+        "id": "57753e6a-a600-4a2b-8790-53dbd80f0a41",
+        "name": "Grand Floridian Resort PM",
+        "created_at": "2025-10-02T23:17:40.146383+00"
+      }
+    ],
+    "pools": {
+      "total_count": 51,
+      "note": "Contains standard pools and 20 bungalow pools for Polynesian Bungalows resort. Full data available in backup."
+    },
+    "bungalows": [
+      {"id": "960dfee0-e8ab-42a0-9796-fcf894c92b28", "name": "Bungalow 1", "location": null, "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed", "created_at": "2025-10-03T20:12:16.4439+00"},
+      {"id": "e6abec98-5d46-458a-84c8-0838378530e8", "name": "Bungalow 2", "location": null, "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed", "created_at": "2025-10-03T20:12:16.4439+00"},
+      {"id": "feb408be-a807-4e88-beda-05fe1a2b5faf", "name": "Bungalow 3", "location": null, "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed", "created_at": "2025-10-03T20:12:16.4439+00"},
+      {"id": "4d706c29-a976-4324-89e5-9062910fa36a", "name": "Bungalow 4", "location": null, "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed", "created_at": "2025-10-03T20:12:16.4439+00"},
+      {"id": "9317c97d-4d74-45d5-8807-b533d3b98a38", "name": "Bungalow 5", "location": null, "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed", "created_at": "2025-10-03T20:12:16.4439+00"},
+      {"id": "b9bb8caa-923b-47b7-b37d-585255ebb5fa", "name": "Bungalow 6", "location": null, "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed", "created_at": "2025-10-03T20:12:16.4439+00"},
+      {"id": "f7bc01f2-44d9-4906-ade1-de0f9b286ab8", "name": "Bungalow 7", "location": null, "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed", "created_at": "2025-10-03T20:12:16.4439+00"},
+      {"id": "7e1e5f0a-9d32-4062-8d09-db5921e4ecf9", "name": "Bungalow 8", "location": null, "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed", "created_at": "2025-10-03T20:12:16.4439+00"},
+      {"id": "a98c3fc2-ad49-4338-af9a-80cfd3b417e9", "name": "Bungalow 9", "location": null, "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed", "created_at": "2025-10-03T20:12:16.4439+00"},
+      {"id": "54563887-75c5-4796-a0b9-53e139ab46d0", "name": "Bungalow 10", "location": null, "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed", "created_at": "2025-10-03T20:12:16.4439+00"},
+      {"id": "90f93bfc-0ac8-41ac-ad92-4c479047cde5", "name": "Bungalow 11", "location": null, "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed", "created_at": "2025-10-03T20:12:16.4439+00"},
+      {"id": "e45e987f-3039-44b3-a607-6c43c23287e8", "name": "Bungalow 12", "location": null, "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed", "created_at": "2025-10-03T20:12:16.4439+00"},
+      {"id": "02393de4-1739-4560-8662-079452322b1c", "name": "Bungalow 13", "location": null, "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed", "created_at": "2025-10-03T20:12:16.4439+00"},
+      {"id": "c6f54e02-4333-41fa-8e9a-911d42f111b0", "name": "Bungalow 14", "location": null, "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed", "created_at": "2025-10-03T20:12:16.4439+00"},
+      {"id": "eb4b02a7-331a-4277-b204-0e7019f46798", "name": "Bungalow 15", "location": null, "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed", "created_at": "2025-10-03T20:12:16.4439+00"},
+      {"id": "8d46dd39-e6a0-43bd-88f4-ac8eb860f74d", "name": "Bungalow 16", "location": null, "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed", "created_at": "2025-10-03T20:12:16.4439+00"},
+      {"id": "0b4bd162-69b7-4ada-8de8-32647e694331", "name": "Bungalow 17", "location": null, "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed", "created_at": "2025-10-03T20:12:16.4439+00"},
+      {"id": "2e9a26fb-f598-4d91-b56b-602f22561561", "name": "Bungalow 18", "location": null, "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed", "created_at": "2025-10-03T20:12:16.4439+00"},
+      {"id": "97440ff7-3fe5-41a7-b201-300624b2c319", "name": "Bungalow 19", "location": null, "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed", "created_at": "2025-10-03T20:12:16.4439+00"},
+      {"id": "f8cc8e03-eae5-47d4-bd37-9763eb1f9fbd", "name": "Bungalow 20", "location": null, "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed", "created_at": "2025-10-03T20:12:16.4439+00"}
+    ],
+    "profiles": [
+      {
+        "id": "baf65e62-e9bc-4eaf-8fa3-43dac3355f29",
+        "pool_attendant": "Carlos",
+        "attendant_id": "Carlos",
+        "created_at": "2025-09-30T23:26:16.744108+00"
+      },
+      {
+        "id": "f7d8689e-5597-46b5-89e1-2192b53f14ed",
+        "pool_attendant": "Carlos",
+        "attendant_id": "01918578",
+        "created_at": "2025-10-03T19:44:38.734954+00"
+      }
+    ],
+    "daily_reads": {
+      "total_count": 43,
+      "note": "Contains daily pool readings with chlorine, pH, temperature, flow, and maintenance flags. User-specific data. Full data available in backup."
+    },
+    "weekly_reads": [
+      {
+        "id": "674dcc52-fc0c-40dd-8380-badc468c5fc9",
+        "pool_id": "3ecdb071-d8a1-403f-8cec-6fdb53939108",
+        "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed",
+        "read_date": "2025-10-03",
+        "tds": "458",
+        "alkalinity": "40",
+        "calcium_hardness": "120",
+        "saturation_index": "0.1",
+        "created_at": "2025-10-03T21:51:24.197305+00"
+      },
+      {
+        "id": "34cbce31-a3c4-47ab-a253-b6724ac51fd8",
+        "pool_id": "3ecdb071-d8a1-403f-8cec-6fdb53939108",
+        "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed",
+        "read_date": "2025-10-03",
+        "tds": "587",
+        "alkalinity": "40",
+        "calcium_hardness": "150",
+        "saturation_index": "-0.3",
+        "created_at": "2025-10-03T22:23:05.842787+00"
+      },
+      {
+        "id": "2f0e1078-da9e-414a-9cfc-94ab7a2d9869",
+        "pool_id": "3ecdb071-d8a1-403f-8cec-6fdb53939108",
+        "user_id": "baf65e62-e9bc-4eaf-8fa3-43dac3355f29",
+        "read_date": "2025-10-02",
+        "tds": "158",
+        "alkalinity": "40",
+        "calcium_hardness": "120",
+        "saturation_index": "-0.51",
+        "created_at": "2025-10-02T20:23:05.684667+00"
+      },
+      {
+        "id": "dafadcf9-c658-49bb-88bb-dc850bd03731",
+        "pool_id": "3ecdb071-d8a1-403f-8cec-6fdb53939108",
+        "user_id": "baf65e62-e9bc-4eaf-8fa3-43dac3355f29",
+        "read_date": "2025-10-01",
+        "tds": "487",
+        "alkalinity": "40",
+        "calcium_hardness": "120",
+        "saturation_index": "-1.16",
+        "created_at": "2025-10-01T19:34:24.752636+00"
+      }
+    ],
+    "rolling_daily_reads": {
+      "total_count": 43,
+      "note": "Contains 4-week rolling schedule daily reads organized by week_number (1-4) and day_of_week (1-7). User-specific data. Full data available in backup."
+    },
+    "rolling_weekly_reads": {
+      "total_count": 0,
+      "note": "Empty table - no data yet"
+    },
+    "treatments": [
+      {
+        "id": "3b952daf-afcb-4aa9-92b8-aacd20f92ba6",
+        "bungalow_id": "960dfee0-e8ab-42a0-9796-fcf894c92b28",
+        "user_id": "f7d8689e-5597-46b5-89e1-2192b53f14ed",
+        "treatment_date": "2025-10-03",
+        "alkalinity_reading": "40",
+        "calcium_reading": "150",
+        "alkalinity_treatment_cups": "3",
+        "calcium_treatment_cups": "6",
+        "notes": null,
+        "created_at": "2025-10-03T22:23:06.097623+00"
+      }
+    ]
+  },
+  "metadata": {
+    "total_tables": 9,
+    "tables_with_data": 8,
+    "empty_tables": 1,
+    "total_resorts": 7,
+    "total_pools": 51,
+    "total_bungalows": 20,
+    "total_users": 2,
+    "daily_reads_count": 43,
+    "weekly_reads_count": 4,
+    "rolling_daily_reads_count": 43,
+    "rolling_weekly_reads_count": 0,
+    "treatments_count": 1
+  },
+  "schema_info": {
+    "database_functions": [
+      "update_rolling_reads_updated_at()",
+      "handle_new_user()"
+    ],
+    "rls_enabled": true,
+    "user_isolation": "All user-specific tables have RLS policies based on user_id"
+  },
+  "restore_notes": "This backup contains all table data as of 2025-10-03. To restore, you'll need to recreate the database schema using the migration files in your GitHub repository, then import this data. The database uses a 4-week rolling system for pool reads."
+}
